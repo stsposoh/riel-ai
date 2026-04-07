@@ -1,0 +1,38 @@
+// Design tokens — ЖК Father Riel
+$color-primary: #1a1a1a;
+$color-accent: #d4af37;
+$color-accent-soft: #c0a080;
+$color-bg: #faf9f7;
+$color-bg-muted: #f0ebe4;
+$color-bg-elevated: #ffffff;
+$color-warm-1: #e8e4df;
+$color-warm-2: #d4cfc7;
+$color-warm-3: #9a9590;
+
+$font-sans: 'Inter', system-ui, sans-serif;
+$font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+$font-size-base: 17px;
+$container-max: 1380px;
+$section-padding-y: clamp(3.25rem, 6.5vw, 5.5rem);
+$section-padding-x: clamp(1.5rem, 4vw, 3rem);
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$shadow-layer: 0 28px 56px rgba(26, 26, 26, 0.12);
+$shadow-card: 0 14px 36px rgba(26, 26, 26, 0.07);
+
+$topbar-height: 38px;
+$header-height: 80px;
+$head-stack: $topbar-height + $header-height;
+$mobile-cta-height: 56px;
+
+@mixin focus-ring {
+  outline: 2px solid $color-accent;
+  outline-offset: 3px;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $section-padding-x;
+}
