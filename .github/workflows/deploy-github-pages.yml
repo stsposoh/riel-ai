@@ -1,7 +1,7 @@
-# 1. Репозиторій на GitHub (корінь = цей проєкт з package.json).
-# 2. Settings → Pages → Build: GitHub Actions.
-# 3. vite.config.js: GH_PAGES_BASE = '/<ім’я-репо>/' (або '/' для user/github.io).
-# 4. push у main → деплой з каталогу dist.
+# Корінь репозиторія = ця папка (поруч package.json).
+# 1. Settings → Pages → Source: GitHub Actions (не "Deploy from branch").
+# 2. vite.config.js: GH_PAGES_BASE = '/<ім’я-репо>/' (наприклад '/riel-ai/').
+# 3. push у main → npm ci && npm run build → публікація dist.
 name: Deploy to GitHub Pages
 
 on:
