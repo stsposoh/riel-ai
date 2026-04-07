@@ -105,7 +105,7 @@
 
 .section-label {
   font-family: $font-sans;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -136,10 +136,12 @@
 
 .hero__media {
   position: absolute;
-  inset: -8% -4%;
-  width: 108%;
-  height: 116%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   object-fit: cover;
+  object-position: center center;
   will-change: transform;
 }
 
@@ -201,7 +203,7 @@
 }
 
 .hero__eyebrow {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -210,7 +212,7 @@
 }
 
 .hero h1 {
-  font-size: clamp(2.85rem, 8.5vw, 5.35rem);
+  font-size: clamp(3.15rem, 9vw, 5.85rem);
   letter-spacing: -0.03em;
   margin-bottom: 0.5rem;
   color: inherit;
@@ -218,15 +220,15 @@
 }
 
 .hero__tagline {
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.35rem, 2.65vw, 1.95rem);
   font-weight: 500;
   opacity: 0.95;
   margin-bottom: 1.25rem;
 }
 
 .hero__address {
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   opacity: 0.85;
   max-width: 28rem;
   border-left: 3px solid $color-accent;
@@ -444,7 +446,7 @@
   }
 }
 
-// Mini gallery thumbs
+// Mini gallery thumbs — ті самі заокруглені кути, що й у карток / gallery-broken (12px)
 .thumb-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -453,29 +455,70 @@
   @media (min-width: 640px) {
     grid-template-columns: repeat(4, 1fr);
   }
+
+  &.thumb-row--pair {
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    align-items: start;
+
+    /* Однакова висота кадрів; другий зсунутий вниз відступом зверху */
+    > figure {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      align-self: start;
+
+      img {
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    > figure:last-of-type:not(:only-child) {
+      margin-top: clamp(1.75rem, 5vw, 3rem);
+    }
+  }
 }
 
-.thumb-row a {
-  border-radius: 12px;
+%thumb-row-cell {
+  margin: 0;
+  display: block;
+  position: relative;
   overflow: hidden;
-  aspect-ratio: 4/3;
+  border-radius: 12px;
   box-shadow: $shadow-card;
-  transition: transform 0.3s $ease-out, box-shadow 0.3s $ease-out;
+  transition:
+    transform 0.3s $ease-out,
+    box-shadow 0.3s $ease-out;
 
   &:hover {
     transform: translateY(-4px);
     box-shadow: $shadow-layer;
   }
 
-  &:focus-visible {
-    @include focus-ring;
-  }
-
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
+}
+
+.thumb-row > a {
+  @extend %thumb-row-cell;
+  aspect-ratio: 4 / 3;
+
+  &:focus-visible {
+    @include focus-ring;
+    outline-offset: 4px;
+  }
+}
+
+.thumb-row > figure {
+  @extend %thumb-row-cell;
+  min-height: 0;
+  align-self: stretch;
 }
 
 // Broken grid gallery
@@ -590,8 +633,8 @@
 }
 
 .typo-stat__caption {
-  font-size: 1.2rem;
-  max-width: 28rem;
+  font-size: 1.3rem;
+  max-width: 32rem;
   padding-bottom: 0.5rem;
 }
 
@@ -677,14 +720,22 @@
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
 
+/* Картки з іконкою + два рядки тексту потребують трохи ширшої мінімальної комірки */
+.features-grid--compact-icons {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
 .feature-card {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
   padding: 1.25rem;
   background: $color-bg-elevated;
   border-radius: 12px;
   border: 1px solid rgba(26, 26, 26, 0.06);
   box-shadow: 0 4px 16px rgba(26, 26, 26, 0.04);
+  min-width: 0;
   transition:
     border-color 0.3s $ease-out,
     box-shadow 0.3s $ease-out;
@@ -693,23 +744,53 @@
     border-color: rgba(212, 175, 55, 0.4);
     box-shadow: $shadow-card;
   }
+
+  /* З іконкою: колонка — іконка зверху, текст на всю ширину картки (не вузька смуга збоку) */
+  &:has(.feature-card__icon) {
+    gap: 0.7rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 }
 
 .feature-card__icon {
   width: 44px;
   height: 44px;
   border-radius: 10px;
+  overflow: hidden;
   background: linear-gradient(135deg, $color-warm-1, $color-warm-2);
   flex-shrink: 0;
   display: grid;
   place-items: center;
   font-size: 1.25rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+  }
+}
+
+.feature-card .feature-card__desc {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: color.adjust($color-primary, $lightness: 22%);
+  line-height: 1.6;
 }
 
 .feature-card p {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 500;
+  min-width: 0;
+}
+
+.feature-card strong {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 // Apartment cards
@@ -719,6 +800,21 @@
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.apartment-card__thumb {
+  margin: -2rem -1.5rem 1.25rem;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: $color-warm-1;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 }
 
@@ -908,7 +1004,9 @@
 }
 
 .prose {
-  max-width: 42rem;
+  max-width: 46rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
 
   ul {
     padding-left: 1.25rem;
@@ -920,10 +1018,15 @@
 }
 
 .page-hero {
-  padding: calc(#{$head-stack} + 2rem) 0 3rem;
+  padding: calc(#{$head-stack} + 2rem) 0 3.25rem;
   background: linear-gradient(180deg, $color-warm-1 0%, $color-bg 55%, $color-bg-elevated 100%);
 }
 
 .page-hero .section-inner {
   max-width: $container-max;
+}
+
+.page-hero .section-inner > p:not(.section-label) {
+  font-size: 1.2rem;
+  line-height: 1.72;
 }

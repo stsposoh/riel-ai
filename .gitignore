@@ -1,3 +1,7 @@
+# Local scrapes / dumps (do not commit)
+_father-source.html
+_tmp*.html
+
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template
 # Logs

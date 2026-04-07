@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
     <title>Контакти — Father Riel</title>
     <meta name="description" content="Зв’яжіться з відділом продажів ЖК Father: форма, карта, телефон та email." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -20,21 +21,19 @@
           <span class="top-bar__badge"><span class="top-bar__dot" aria-hidden="true"></span> Перша черга · здача III кв. 2027</span>
           <span class="top-bar__divider" aria-hidden="true"></span>
           <span class="top-bar__muted">м. Львів · Підзамче</span>
+          <a href="tel:+380732954310" class="top-bar__link">+380 73 295 43 10</a>
           <a href="contacts.html" class="top-bar__link">Відділ продажів</a>
         </div>
       </div>
+      <div class="site-header-slot">
+      <div class="site-header-anchor">
       <header class="site-header">
         <div class="container-header">
           <a href="index.html" class="logo" aria-label="Father Riel — на головну">
             <span class="logo__mark" aria-hidden="true">
-              <svg class="logo__svg" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <rect class="logo__svg-frame" x="1" y="1" width="38" height="38" rx="9" stroke="#d4af37" stroke-width="1.25" />
-                <path class="logo__svg-f" d="M11 28V12h10.2c3.1 0 5.6 2.4 5.6 5.4s-2.5 5.5-5.6 5.5H15.3V28H11z" />
-                <path class="logo__svg-accent" d="M15.3 18.1h5.5c1.3 0 2.3-1 2.3-2.2 0-1.2-1-2.2-2.3-2.2h-5.5v4.4z" />
-              </svg>
+              <img class="logo__brand" src="/logo-father.svg" alt="" width="133" height="118" decoding="async" />
             </span>
             <span class="logo__wordmark">
-              <span class="logo__name">Father</span>
               <span class="logo__tag">житловий комплекс</span>
             </span>
           </a>
@@ -42,25 +41,40 @@
             <a href="index.html">Стартова</a>
             <a href="project.html">Про проєкт</a>
             <a href="infrastructure.html">Інфраструктура</a>
+            <a href="https://father.riel.ua/flats/" target="_blank" rel="noopener noreferrer">Квартири</a>
             <a href="buyers.html">Покупцям</a>
+            <a href="family-style.html">Riel Family Style</a>
             <a href="contacts.html">Контакти</a>
           </nav>
           <a class="btn btn--primary header-cta" href="https://riel.zohobookings.com/#/test-drive" target="_blank" rel="noopener noreferrer">Записатись</a>
-          <button type="button" class="menu-toggle" aria-label="Відкрити меню" aria-expanded="false">
+          <button type="button" class="menu-toggle" aria-controls="site-nav-mobile" aria-expanded="false" aria-label="Відкрити меню">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
         </div>
-        <nav class="nav-mobile" aria-label="Мобільне меню">
-          <a href="index.html">Стартова</a>
-          <a href="project.html">Про проєкт</a>
-          <a href="infrastructure.html">Інфраструктура</a>
-          <a href="buyers.html">Покупцям</a>
-          <a href="contacts.html">Контакти</a>
-          <a class="btn btn--primary" style="margin-top: 0.5rem; text-align: center" href="https://riel.zohobookings.com/#/test-drive" target="_blank" rel="noopener noreferrer">Записатись на консультацію</a>
-        </nav>
       </header>
+      </div>
+      </div>
+      <div class="nav-mobile-backdrop" aria-hidden="true"></div>
+      <nav class="nav-mobile" id="site-nav-mobile" aria-label="Мобільне меню">
+        <div class="nav-mobile__head">
+          <span class="nav-mobile__title">Меню</span>
+          <button type="button" class="nav-mobile__close" aria-label="Закрити меню">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <a href="index.html">Стартова</a>
+        <a href="project.html">Про проєкт</a>
+        <a href="infrastructure.html">Інфраструктура</a>
+        <a href="https://father.riel.ua/flats/" target="_blank" rel="noopener noreferrer">Квартири</a>
+        <a href="buyers.html">Покупцям</a>
+        <a href="family-style.html">Riel Family Style</a>
+        <a href="contacts.html">Контакти</a>
+        <a class="btn btn--primary" style="margin-top: 0.5rem; text-align: center" href="https://riel.zohobookings.com/#/test-drive" target="_blank" rel="noopener noreferrer">Записатись на консультацію</a>
+      </nav>
     </div>
 
     <main class="page-main">
@@ -68,8 +82,11 @@
         <div class="section-inner js-reveal">
           <p class="section-label">Зв’язок</p>
           <h1>Контакти</h1>
-          <p style="max-width: 36rem; color: #555; margin: 0">
-            Залиште повідомлення — менеджер зв’яжеться з вами. Або одразу оберіть час консультації в онлайн-календарі.
+          <p style="max-width: 46rem; color: #555; margin: 0">
+            Залиште повідомлення через форму — з вами зв’яжуться фахівці відділу продажів. Якщо зручніше одразу домовитися про зустріч, скористайтеся записом на консультацію в онлайн-календарі (посилання в шапці сайту та в кнопках «Записатись»).
+          </p>
+          <p style="max-width: 46rem; color: #555; margin: 1rem 0 0">
+            Нижче наведено дві адреси офісів продажів та телефон з офіційного сайту проєкту; карта допоможе орієнтуватися в місті. Форма на сторінці працює в демонстраційному режимі — для продакшену підключається серверна відправка або CRM.
           </p>
         </div>
       </header>
@@ -78,7 +95,9 @@
         <div class="section-inner contact-layout">
           <div class="js-reveal">
             <h2 id="form-heading">Написати нам</h2>
-            <p style="color: #555; margin-bottom: 1.5rem">Після відправки з’явиться підтвердження на сторінці.</p>
+            <p style="color: #555; margin-bottom: 1.5rem">
+              Заповніть форму зворотного зв’язку — фахівці з нерухомості зв’яжуться з вами для детальнішої інформації. Після відправки з’явиться підтвердження на сторінці.
+            </p>
             <form id="contact-form" class="form-grid" action="#" method="post" novalidate>
               <div class="form-field">
                 <label for="name">Ім’я</label>
@@ -109,10 +128,28 @@
           </div>
           <div class="js-reveal">
             <h2>Як нас знайти</h2>
-            <address style="font-style: normal; margin: 1rem 0 1.5rem; line-height: 1.7">
-              <p><strong>Відділ продажів (приклад)</strong><br />м. Львів, вул. Промислова (орієнтир — ЖК Father, Підзамче)</p>
-              <p><a href="tel:+380000000000">+38 (000) 000-00-00</a> — замініть на актуальний номер</p>
-              <p><a href="mailto:sales@riel.ua">sales@riel.ua</a> — приклад email</p>
+            <p style="color: #555; margin-bottom: 1rem">
+              Контактні дані зведені з офіційного сайту <a href="https://father.riel.ua/" target="_blank" rel="noopener noreferrer">father.riel.ua</a> (для презентаційного макету редизайну).
+            </p>
+            <address style="font-style: normal; margin: 1rem 0 1.5rem; line-height: 1.75">
+              <p>
+                <strong>Адреса будівництва</strong><br />
+                вул. Хмельницького — вул. Промислова, м. Львів
+              </p>
+              <p>
+                <strong>Відділ продажу</strong><br />
+                вул. Богдана Хмельницького, 116<br />
+                <span style="color: #555; font-size: 0.9375rem">Пн–Пт: 09:00–19:00, Сб: 10:00–11:00, Нд: вихідний (дзвінки приймаються)</span>
+              </p>
+              <p>
+                <strong>Відділ продажу</strong><br />
+                вул. Стрийська (Персенківка, 2)<br />
+                <span style="color: #555; font-size: 0.9375rem">Вт–Сб: 09:00–19:00, Нд: вихідний</span>
+              </p>
+              <p style="margin-bottom: 0">
+                <strong>Телефон</strong><br />
+                <a href="tel:+380732954310">+380 73 295 43 10</a>
+              </p>
             </address>
             <div class="map-embed">
               <iframe
@@ -123,6 +160,21 @@
               ></iframe>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section section--muted" aria-labelledby="dev-contacts-heading">
+        <div class="section-inner js-reveal">
+          <h2 id="dev-contacts-heading">Про забудовника</h2>
+          <p style="opacity: 0.95; max-width: 44rem; font-size: 1.0625rem">
+            РІЕЛ — системний девелопер, який не зупиняється. Для ЖК Father це означає поєднання архітектурної ідеї з досвідом реалізації великих житлових кластерів у Львові та Києві.
+          </p>
+          <ul style="margin: 1.5rem 0; padding-left: 1.25rem; line-height: 1.7">
+            <li>На ринку з 2003 року</li>
+            <li>100+ збудованих об’єктів загальною площею понад 1 мільйон м² у Києві та Львові</li>
+            <li>Єдиний у Києві, хто добудував усі об’єкти, розпочаті до повномасштабної війни</li>
+          </ul>
+          <a class="btn btn--primary" href="https://riel.ua/about" target="_blank" rel="noopener noreferrer">Дізнатися більше на riel.ua</a>
         </div>
       </section>
     </main>
@@ -136,14 +188,9 @@
         <div>
           <a href="index.html" class="logo logo--footer" aria-label="Father Riel — на головну">
             <span class="logo__mark" aria-hidden="true">
-              <svg class="logo__svg" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <rect class="logo__svg-frame" x="1" y="1" width="38" height="38" rx="9" stroke="#d4af37" stroke-width="1.25" />
-                <path class="logo__svg-f" d="M11 28V12h10.2c3.1 0 5.6 2.4 5.6 5.4s-2.5 5.5-5.6 5.5H15.3V28H11z" />
-                <path class="logo__svg-accent" d="M15.3 18.1h5.5c1.3 0 2.3-1 2.3-2.2 0-1.2-1-2.2-2.3-2.2h-5.5v4.4z" />
-              </svg>
+              <img class="logo__brand logo__brand--footer" src="/logo-father-footer.svg" alt="" width="133" height="118" decoding="async" />
             </span>
             <span class="logo__wordmark">
-              <span class="logo__name">Father</span>
               <span class="logo__tag">житловий комплекс · Riel</span>
             </span>
           </a>
@@ -153,7 +200,9 @@
           <a href="index.html">Стартова</a>
           <a href="project.html">Про проєкт</a>
           <a href="infrastructure.html">Інфраструктура</a>
+          <a href="https://father.riel.ua/flats/" target="_blank" rel="noopener noreferrer">Квартири</a>
           <a href="buyers.html">Покупцям</a>
+          <a href="family-style.html">Riel Family Style</a>
           <a href="contacts.html">Контакти</a>
         </nav>
         <div>

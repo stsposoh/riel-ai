@@ -21,7 +21,7 @@ body {
   margin: 0;
   font-family: $font-sans;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.7;
   color: $color-primary;
   background: $color-bg;
   -webkit-font-smoothing: antialiased;
@@ -61,15 +61,15 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2.35rem, 4.8vw, 3.35rem);
+  font-size: clamp(2.6rem, 5.2vw, 3.85rem);
 }
 
 h2 {
-  font-size: clamp(1.95rem, 3.6vw, 2.65rem);
+  font-size: clamp(2.2rem, 4vw, 3.05rem);
 }
 
 h3 {
-  font-size: clamp(1.3rem, 2.1vw, 1.55rem);
+  font-size: clamp(1.4rem, 2.35vw, 1.7rem);
 }
 
 p {
@@ -80,15 +80,10 @@ p:last-child {
   margin-bottom: 0;
 }
 
+/* Обгортка: top-bar скролиться; липне лише .site-header */
 .site-head {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 100;
-  transition: box-shadow 0.4s $ease-out;
-
-  &.is-scrolled {
-    box-shadow: 0 16px 48px rgba(26, 26, 26, 0.09);
-  }
 }
 
 .top-bar {
@@ -104,9 +99,9 @@ p:last-child {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.65rem 1.25rem;
+  gap: 0.5rem 1rem;
   min-height: $topbar-height;
-  padding-block: 0.4rem;
+  padding-block: 0.35rem;
 
   @media (min-width: 768px) {
     justify-content: space-between;
@@ -116,7 +111,7 @@ p:last-child {
 .top-bar__badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   font-weight: 600;
   color: #fff;
   letter-spacing: 0.02em;
@@ -152,7 +147,7 @@ p:last-child {
 .top-bar__divider {
   display: none;
   width: 1px;
-  height: 14px;
+  height: 12px;
   background: rgba(255, 255, 255, 0.15);
 
   @media (min-width: 768px) {
@@ -182,29 +177,61 @@ p:last-child {
   }
 }
 
+/* Слот тримає висоту рядка, коли .site-header-anchor у position: fixed (надійніше за sticky) */
+.site-header-slot {
+  min-height: $header-height;
+}
+
+.site-header-anchor {
+  position: relative;
+  z-index: 101;
+
+  &.is-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .site-header {
+    transition: box-shadow 0.4s $ease-out;
+  }
+
+  &.is-scrolled .site-header {
+    box-shadow: 0 16px 48px rgba(26, 26, 26, 0.09);
+  }
+}
+
 .site-header {
   position: relative;
   height: $header-height;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
   background: rgba(253, 252, 250, 0.94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(26, 26, 26, 0.07);
+  box-sizing: border-box;
+  overflow: hidden;
 
   .container-header {
     @include container;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: flex-start;
+    gap: 0.5rem 0.75rem;
+    min-width: 0;
+    width: 100%;
   }
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  flex-shrink: 0;
+  min-width: 0;
   color: $color-primary;
   text-decoration: none;
   transition: opacity 0.25s $ease-out;
@@ -224,53 +251,42 @@ p:last-child {
   display: flex;
 }
 
-.logo__svg {
+.logo__brand {
   display: block;
-}
-
-.logo__svg-frame {
-  fill: $color-bg-elevated;
-}
-
-.logo__svg-f {
-  fill: $color-primary;
-}
-
-.logo__svg-accent {
-  fill: $color-accent;
+  height: 46px;
+  width: auto;
 }
 
 .logo__wordmark {
   display: flex;
   flex-direction: column;
   gap: 0;
-  line-height: 1.05;
-}
-
-.logo__name {
-  font-family: $font-display;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  min-width: 0;
 }
 
 .logo__tag {
   font-family: $font-sans;
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: $color-warm-3;
+  max-width: 10rem;
+}
+
+/* Підпис «житловий комплекс» — лише від $logo-tag-min, щоб не накладатись на nav (1024–1139) */
+.site-header .logo__tag {
+  display: none;
+
+  @media (min-width: $logo-tag-min) {
+    display: block;
+  }
 }
 
 @media (max-width: 480px) {
-  .logo__mark .logo__svg {
-    width: 34px;
-    height: 34px;
-  }
-
-  .logo__name {
-    font-size: 1.35rem;
+  .logo__brand {
+    height: 40px;
   }
 }
 
@@ -282,30 +298,53 @@ p:last-child {
     color: rgba(255, 255, 255, 0.45);
   }
 
-  .logo__svg-frame {
-    fill: rgba(255, 255, 255, 0.06);
-  }
-
-  .logo__svg-f {
-    fill: #fff;
+  .logo__brand--footer {
+    height: 42px;
   }
 }
 
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: 0.25rem;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 0.0625rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 
-  @media (min-width: 900px) {
+  &::-webkit-scrollbar {
+    display: none;
+    height: 0;
+  }
+
+  @media (min-width: $nav-desktop-min) {
     display: flex;
   }
 
   a {
-    padding: 0.5rem 0.75rem;
-    font-size: 1rem;
-    font-weight: 500;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
     border-radius: 6px;
     transition: background 0.25s $ease-out, color 0.25s $ease-out;
+
+    @media (min-width: 1200px) {
+      padding: 0.4rem 0.5rem;
+      font-size: 0.8125rem;
+    }
+
+    @media (min-width: 1400px) {
+      padding: 0.45rem 0.55rem;
+      font-size: 0.875rem;
+    }
 
     &:hover {
       background: $color-bg-muted;
@@ -323,10 +362,18 @@ p:last-child {
 
 .header-cta {
   display: none;
+  flex-shrink: 0;
+  margin-left: auto;
 
-  @media (min-width: 900px) {
+  @media (min-width: $nav-desktop-min) {
     display: inline-flex;
   }
+}
+
+/* Компактніша кнопка, щоб стабільно вкладалась у height шапки */
+.site-header .header-cta.btn {
+  padding: 0.48rem 1rem;
+  font-size: 0.8125rem;
 }
 
 .menu-toggle {
@@ -335,14 +382,82 @@ p:last-child {
   justify-content: center;
   width: 44px;
   height: 44px;
+  margin-left: auto;
   border: none;
   background: transparent;
   cursor: pointer;
   border-radius: 8px;
   color: $color-primary;
 
-  @media (min-width: 900px) {
+  @media (min-width: $nav-desktop-min) {
     display: none;
+    margin-left: 0;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.nav-mobile-backdrop {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--nav-drawer-top, #{$head-stack});
+  bottom: 0;
+  z-index: 100;
+  background: rgba(26, 26, 26, 0.4);
+  opacity: 0;
+  transition: opacity 0.35s $ease-out;
+  pointer-events: none;
+
+  &.is-open {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (min-width: $nav-desktop-min) {
+    display: none !important;
+  }
+}
+
+.nav-mobile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid $color-bg-muted;
+}
+
+.nav-mobile__title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color-warm-3;
+}
+
+.nav-mobile__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -0.35rem -0.5rem -0.35rem 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: $color-primary;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    background: $color-bg-muted;
   }
 
   &:focus-visible {
@@ -352,26 +467,37 @@ p:last-child {
 
 .nav-mobile {
   position: fixed;
-  inset: $head-stack 0 auto 0;
+  left: 0;
+  right: 0;
+  top: var(--nav-drawer-top, #{$head-stack});
   background: $color-bg-elevated;
   border-bottom: 1px solid $color-warm-2;
-  padding: 1rem $section-padding-x 1.5rem;
+  padding: 0.75rem $section-padding-x 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  max-height: min(
+    70vh,
+    calc(100dvh - var(--nav-drawer-top, #{$head-stack}) - 1rem)
+  );
+  overflow-y: auto;
   transform: translateY(-100%);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: transform 0.45s $ease-out, opacity 0.35s $ease-out, visibility 0.35s;
-  z-index: 99;
+  z-index: 101;
+  box-shadow: none;
 
   &.is-open {
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
+    box-shadow: 0 16px 40px rgba(26, 26, 26, 0.12);
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: $nav-desktop-min) {
     display: none;
   }
 
@@ -403,13 +529,17 @@ p:last-child {
     justify-content: center;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: $nav-desktop-min) {
     display: none;
   }
 }
 
 body.has-mobile-cta {
   padding-bottom: calc(#{$mobile-cta-height} + 1.5rem);
+
+  @media (min-width: $nav-desktop-min) {
+    padding-bottom: 0;
+  }
 }
 
 .site-footer {

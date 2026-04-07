@@ -9,13 +9,16 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function initHeader() {
-  const head = document.querySelector('.site-head');
   const header = document.querySelector('.site-header');
+  const headerAnchor = document.querySelector('.site-header-anchor');
+  const topBar = document.querySelector('.top-bar');
   const toggle = document.querySelector('.menu-toggle');
   const mobileNav = document.querySelector('.nav-mobile');
-  const raw = window.location.pathname.replace(/\/$/, '') || '';
-  const file =
-    raw === '' || raw === '/' ? 'index.html' : raw.split('/').pop() || 'index.html';
+  // GitHub Pages: /repo/ або /repo/contacts.html — останній сегмент без крапки = головна
+  const pathTrim = window.location.pathname.replace(/\/$/, '') || '';
+  const segments = pathTrim.split('/').filter(Boolean);
+  const lastSeg = segments[segments.length - 1] || '';
+  const file = lastSeg.includes('.') ? lastSeg : 'index.html';
 
   document.querySelectorAll('.nav-desktop a, .nav-mobile a').forEach((a) => {
     const href = a.getAttribute('href');
@@ -26,27 +29,57 @@ function initHeader() {
     }
   });
 
+  const updateNavDrawerTop = () => {
+    if (!header) return;
+    const bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    document.documentElement.style.setProperty('--nav-drawer-top', `${bottom}px`);
+  };
+
+  /** Фіксуємо рядок шапки лише після того, як top-bar повністю виїхав вгору — стабільніше за sticky */
+  const updateHeaderPin = () => {
+    if (!headerAnchor || !topBar) return;
+    const pin = topBar.getBoundingClientRect().bottom <= 0;
+    headerAnchor.classList.toggle('is-fixed', pin);
+  };
+
   const setScrolled = () => {
     const scrolled = window.scrollY > 12;
-    if (head) head.classList.toggle('is-scrolled', scrolled);
-    if (header) header.classList.toggle('is-scrolled', scrolled);
+    if (headerAnchor) headerAnchor.classList.toggle('is-scrolled', scrolled);
+    updateHeaderPin();
+    updateNavDrawerTop();
   };
   setScrolled();
   window.addEventListener('scroll', setScrolled, { passive: true });
+  window.addEventListener('resize', () => {
+    updateHeaderPin();
+    updateNavDrawerTop();
+  }, { passive: true });
+
+  const backdrop = document.querySelector('.nav-mobile-backdrop');
+  const mobileClose = document.querySelector('.nav-mobile__close');
+
+  const setMobileMenuOpen = (open) => {
+    if (!mobileNav || !toggle) return;
+    mobileNav.classList.toggle('is-open', open);
+    backdrop?.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
 
   if (toggle && mobileNav) {
     toggle.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.body.style.overflow = open ? 'hidden' : '';
+      setMobileMenuOpen(!mobileNav.classList.contains('is-open'));
     });
-
+    backdrop?.addEventListener('click', () => setMobileMenuOpen(false));
+    mobileClose?.addEventListener('click', () => setMobileMenuOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+        setMobileMenuOpen(false);
+      }
+    });
     mobileNav.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        mobileNav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      });
+      a.addEventListener('click', () => setMobileMenuOpen(false));
     });
   }
 
@@ -91,7 +124,7 @@ function initGsap() {
   if (heroMedia) {
     gsap.to(heroMedia, {
       yPercent: 12,
-      scale: 1.06,
+      scale: 1.1,
       ease: 'none',
       scrollTrigger: {
         trigger: '.hero',

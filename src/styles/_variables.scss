@@ -11,7 +11,7 @@ $color-warm-3: #9a9590;
 
 $font-sans: 'Inter', system-ui, sans-serif;
 $font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-$font-size-base: 17px;
+$font-size-base: 18px;
 $container-max: 1380px;
 $section-padding-y: clamp(3.25rem, 6.5vw, 5.5rem);
 $section-padding-x: clamp(1.5rem, 4vw, 3rem);
@@ -20,8 +20,12 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 $shadow-layer: 0 28px 56px rgba(26, 26, 26, 0.12);
 $shadow-card: 0 14px 36px rgba(26, 26, 26, 0.07);
 
-$topbar-height: 38px;
+$topbar-height: 34px;
 $header-height: 80px;
+// Десктопна навігація та кнопка в шапці (нижче — бургер і повне меню в DRAWER)
+$nav-desktop-min: 1024px;
+// Підпис під логотипом у шапці — лише коли вистачає місця поруч з меню
+$logo-tag-min: 1140px;
 $head-stack: $topbar-height + $header-height;
 $mobile-cta-height: 56px;
 
